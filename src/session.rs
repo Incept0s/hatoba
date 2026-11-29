@@ -1121,7 +1121,8 @@ mod tests {
         assert_eq!(r.s.state, State::Connected);
         let text = std::fs::read_to_string(&known).unwrap();
         assert!(text.starts_with("[127.0.0.1]:22422 ssh-ed25519 "), "{text}");
-        r.s.send_text("echo marker-$((40+2)); stty size\r");
+        // quotes keep the typed line from matching; works in sh, bash, zsh and fish
+        r.s.send_text("echo marker-\"4\"\"2\"; stty size\r");
         assert!(wait(&mut r.s, |s| screen(s).contains("marker-42")), "{}", screen(&r.s));
         assert!(wait(&mut r.s, |s| screen(s).contains("24 80")), "{}", screen(&r.s));
         r.s.resize(90, 20, 0, 0);

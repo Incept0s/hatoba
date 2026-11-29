@@ -1,2 +1,5 @@
 # Tera Term files stay byte for byte as upstream ships them (CRLF, legacy encodings)
 upstream/** -text
+# and are not counted in GitHub's language statistics (the manual is HTML)
+upstream/** linguist-vendored
+vendor/** linguist-vendored
