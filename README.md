@@ -16,7 +16,7 @@ Copy your setup over and keep working.
 [![macOS](https://img.shields.io/badge/macOS-11%2B-555555.svg)](#download)
 [![Packages](https://img.shields.io/badge/packages-RPM%20%7C%20DEB%20%7C%20Arch%20%7C%20AppImage%20%7C%20DMG-1d3557.svg)](../../releases)
 
-[![Skills](https://skillicons.dev/icons?i=rust,linux,apple,fedora,debian,ubuntu,arch,bash,githubactions&theme=dark)](https://skillicons.dev)
+[![Skills](https://skillicons.dev/icons?i=rust,linux,apple,redhat,debian,ubuntu,arch,bash,githubactions&theme=dark)](https://skillicons.dev)
 
 [Download](#download) ·
 [Tour](#a-quick-tour) ·
