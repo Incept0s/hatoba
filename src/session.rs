@@ -1042,16 +1042,34 @@ mod tests {
 
     #[test]
     fn bracketed_paste_and_title() {
-        let mut s = session(&[("PasteDelayPerLine", "0")]);
-        s.connect(Target::Shell {
-            command: Some("stty raw -echo; printf '\\033[?2004h\\033]0;T\\007ok'; od -c".into()),
-            dir: None,
+        // a plain TCP peer instead of a shell with stty and od: their output
+        // differs between GNU coreutils and uutils (Ubuntu 26.04)
+        let l = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = l.local_addr().unwrap().port();
+        let server = std::thread::spawn(move || {
+            let (mut c, _) = l.accept().unwrap();
+            c.set_read_timeout(Some(Duration::from_secs(5))).unwrap();
+            c.write_all(b"\x1b[?2004h\x1b]0;T\x07ok").unwrap();
+            let mut got = Vec::new();
+            let mut b = [0u8; 64];
+            while !got.ends_with(b"\x1b[201~") {
+                match c.read(&mut b) {
+                    Ok(0) | Err(_) => break,
+                    Ok(n) => got.extend_from_slice(&b[..n]),
+                }
+            }
+            got
         });
-        assert!(wait(&mut s, |s| screen(s).contains("ok")));
-        assert_eq!(s.window_title("VT"), "sh - T VT".replace("sh", &s.host));
+        let mut s = session(&[("PasteDelayPerLine", "0"), ("TelAutoDetect", "off")]);
+        s.connect(Target::Tcp {
+            host: "localhost".into(),
+            port,
+            telnet: false,
+        });
+        assert!(wait(&mut s, |s| screen(s).contains("ok")), "{:?}", screen(&s));
+        assert_eq!(s.window_title("VT"), "localhost - T VT");
         s.paste("a\nb", false);
-        s.send_bytes(&[4, 4]);
-        assert!(wait(&mut s, |s| screen(s).contains("2   0   0   ~   a  \\r   b 033   [   2   0   1   ~")), "{}", screen(&s));
+        assert_eq!(server.join().unwrap(), b"\x1b[200~a\rb\x1b[201~");
     }
 
     /// Needs the private test server: see tests/sshd.sh.
