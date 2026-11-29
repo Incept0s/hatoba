@@ -1,0 +1,183 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN"
+  "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+    <title>New connection ([File] menu)</title>
+    <META http-equiv="Content-Style-Type" content="text/css">
+    <link rel="stylesheet" href="../style.css" type="text/css">
+  </head>
+
+  <body>
+    <h1>New connection ([File] menu)</h1>
+    <p>
+      Connects to a new host or a serial port or a named pipe. Also, Replays a log file.
+      If the connection is already open, opens a new Tera Term window.
+    </p>
+
+    <h2>"New connection" dialog box</h2>
+
+    <h3>TCP/IP</h3>
+    <dl>
+      <dt id="Host">Host</dt>
+      <dd>
+	Enter the host name or IP address(IPv4 and IPv6) or named pipe or serial port.<br>
+	The IPv6 address is surround with the bracket. (Refer to <a href="https://datatracker.ietf.org/doc/html/rfc3986" target="_blank">RFC3986</a> / <a href="https://datatracker.ietf.org/doc/html/rfc5952#section-6" target="_blank">RFC5952</a>)<br>
+	You can enter not only a host name or address, but the entire <a href="../commandline/teraterm.html">command line parameters</a> containing the host name or address.
+
+<pre>
+myhost.example.com                  Host name only.
+myhost.example.com:23               Host name with a port number.
+[2001:db8:1:2:8401:2ff:fe03:405]    IPv6 address
+[fe80::8401:2ff:fe03:405%3]:8022    IPv6 address and Port number
+\\.\pipe\vmware-serial-port         Named pipe connection
+/C=1                                Specifies the serial port connection.
+
+foohost.example.org /F=FOOHOST.INI  Host name &amp; setup file name.
+/R=TERATERM.LOG                     Replays the log file.
+user@myhost.example.com:10022 /ssh  SSH connection to a port number other than 22
+ssh://user@myhost.example.com       SSH connection to the SSH protocol(ssh://)
+198.51.100.12 ; staging server      You can also add comments.
+</pre>
+
+    Please refer to <a href="../commandline/ttssh.html#passwd_specify">Notes on Specifying a Password</a> of TTSSH command line.
+
+    <dl>
+      <dt id="HostList">Host List</dt>
+      <dd>
+        Use drop down to select host(command line) from host list.<br>
+        To edit the host list,
+        <ul>
+          <li><a href="setup-additional-tcpip.html#EditHistory">"Edit host list" button in [Setup] Additional setting "TCP/IP" tab</a></li>
+          <li>select "&lt; Edit host list... &gt;" from dropdown</li>
+        </ul>
+        The host list is also used in Windows jump list (jump list is not available by default in Windows 10 and 11).<br>
+        host list is saved <a href="../setup/teraterm-ini.html#HostList">Hosts section in TERATERM.INI</a>.<br>
+        The maximum number of hosts that can be saved is 500.
+      </dd>
+      <dt id="keybind">keybind</dt>
+      <dd>
+        This edit control supports next keys.
+        <dl>
+          <dt>Ctrl+a</dt>
+          <dd>Home key</dd>
+          <dt>Ctrl+e</dt>
+          <dd>End key</dd>
+          <dt>Ctrl+b</dt>
+          <dd>left-arrow</dd>
+          <dt>Ctrl+f</dt>
+          <dd>right-arrow</dd>
+          <dt>Ctrl+n</dt>
+          <dd>down-arrow</dd>
+          <dt>Ctrl+p</dt>
+          <dd>up-arrow</dd>
+          <dt>Ctrl+d</dt>
+          <dd>delete the character at point</dd>
+          <dt>Ctrl+k</dt>
+          <dd>kill the text from point to the end of the line</dd>
+          <dt>Ctrl+u</dt>
+          <dd>kill backward from point to the beginning of the line</dd>
+        </dl>
+      </dd>
+    </dl>
+
+      <dt>Add host list</dt>
+      <dd>
+        Displayed when TTSSH is enabled. <br>
+        This option is select, the entered hostname will be added to the top of the host list when connecting to the input host.<br>
+        If already exist in host list, move to the top.<br>
+        <a href="setup-additional-tcpip.html#HistoryList">Add host list when new connection</a> in <a href="setup-additional-tcpip.html">Additional settings / "TCP/IP" tab</a> is default value for this checkbox.<br>
+      </dd>
+
+      <dt>Telnet</dt>
+      <dd>
+        Enables the telnet protocol.<br>
+        See also: <a href="../usage/tips/login_nonascii.html">Notes on Using Non-ASCII Characters in User Names or Passwords</a>
+      </dd>
+
+      <dt>SSH</dt>
+      <dd>
+        Default selected option. Displayed when TTSSH is enabled.<br>
+        Enables the SSH protocol.<br>
+        See also: <a href="../usage/ssh.html">SSH connection</a>
+      </dd>
+
+      <dt>Other</dt>
+      <dd>
+        Displayed when TTSSH is enabled.<br>
+        Enables other protocol from except telnet and SSH.
+      </dd>
+
+      <dt>TCP port#</dt>
+      <dd>
+        Specify the port number according to the selected service.<br>
+        The default is as follows.<br>
+        <table border="1">
+          <tr>
+           <th>Service</th>
+           <th>TCP port#</th>
+           <th>etc.</th>
+          </tr>
+
+          <tr>
+           <td>Telnet</td>
+           <td>23</td>
+           <td>well-known ports</td>
+          </tr>
+
+          <tr>
+           <td>SSH</td>
+           <td>22</td>
+           <td>well-known ports<br>Displayed when TTSSH is enabled.</td>
+          </tr>
+
+          <tr>
+           <td>Other</td>
+           <td>(Optional)</td>
+           <td>Displayed when TTSSH is enabled.</td>
+          </tr>
+
+        </table>
+      </dd>
+
+      <dt>SSH version</dt>
+      <dd>
+        Displayed when TTSSH is enabled.<br>
+        Uses for connection by selected from version ssh1 or ssh2.
+      </dd>
+
+      <dt>IP version</dt>
+      <dd>
+        Selects as an IP version from AUTO or IPv6 or IPv4.<br>
+        The AUTO try to connect to the IP address associated with the hostname.<br>
+        Either IPv6 or IPv4 using depends on the OS setting(priority of IP version).
+      </dd>
+
+    </dl>
+    <p class="indent1">
+      Note:<br>
+      Only if &lt;telnet flag&gt; is on and &lt;TCP port#&gt; is 23,
+      Tera Term starts spontaneously sending telnet commands to the host
+      for the option negotiation when the TCP/IP connection is established.
+      In any cases, Tera Term can respond to telnet commands sent by the host.
+    </p>
+
+    <p class="indent1">
+      See also:<br>
+      <a href="../usage/tips/not_port23.html">Telnet port number / Terminal setup for non-telnet connection</a>
+    </p>
+
+    <h3>Serial</h3>
+    <dl>
+      <dt id="SerialPort">Port</dt>
+      <dd>
+        Select a port from the list. By default, maximum serial port number in the list is 256. Also, the serial port does not show when there is no available port. It is configurable in <a href="../setup/teraterm-com.html#maxport">MaxComPort</a> setting.
+      </dd>
+    </dl>
+
+    <h2>See also</h2>
+    <ul>
+      <li><a href="../setup/teraterm-com.html#linemode">Disabling "Line at a time" mode</a>
+    </ul>
+  </body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN"
+  "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+    <title>Theme Editor</title>
+    <META http-equiv="Content-Style-Type" content="text/css">
+    <link rel="stylesheet" href="../style.css" type="text/css">
+  </head>
+
+  <body>
+    <h1>Theme Editor</h1>
+
+    Theme is a framework that handles background image, text color, or both at once.<br>
+    Theme Editor is able to edit the theme.<br>
+    Multiple tabs are for settings.<br>
+    The change is reflected in the running Tera Term to push [OK] button,
+    and The change discarded to [Cancel] button.
+
+    <dl>
+      <dt><a href="#preview">Preview/File tab</a></dt>
+      <dd>Temporary theme settings(preview), loading and saving theme files.</dd>
+      <dt><a href="#bg">Background tab</a></dt>
+      <dd>BG(Background) related settings.</dd>
+      <dt><a href="#bg_alpha">Background image alpha tab</a></dt>
+      <dd>Transparency of the background image and text background color.</dd>
+      <dt><a href="#color">Text color tab</a></dt>
+      <dd>Settings related to the text color.</dd>
+    </dl>
+
+    <a href="../setup/theme.html">About theme file</a>
+
+    <hr>
+
+    <h2 id="preview">Preview/File</h2>
+
+    Preview<br>
+    Temporarily set (preview), undo a theme.
+
+    <dl>
+      <dt>[Preview]</dt>
+      <dd>Temporarily set (preview) theme.</dd>
+      <dt>[Undo]</dt>
+      <dd>Undo changed theme before opening the dialog</dd>
+    </dl>
+
+    Theme file<br>
+    Load a theme from a theme file and save theme.
+
+    <dl>
+      <dt>[Load]</dt>
+      <dd>Load theme file.</dd>
+      <dt>[Save]</dt>
+      <dd>
+        Export theme to a file.<br>
+        Export a BG theme, a Color theme, or both.
+      </dd>
+    </dl>
+
+    <hr>
+
+    <h2 id="bg">Background (Background theme)</h2>
+
+    <h3>background</h3>
+
+    Background images are merged from the bottom up.<br>
+    See <a href="#bg_overview">Overview of background</a>.
+
+    <dl>
+      <dt>Simple color plane</dt>
+      <dd>
+        Alphablend with a single color.<br>
+        For example, if you want to slightly darker the blended image background image and desktop wallpaper, Alphablend black with half value(128).
+        <dl>
+          <dt>Color</dt>
+          <dd>Plane color</dd>
+
+          <dt>Alpha (Opaque right):</dt>
+          <dd>Alpha blend value</dd>
+        </dl>
+      </dd>
+
+      <dt>Background Image</dt>
+      <dd>
+        Background image.<br>
+        Some image files support per-pixel alpha values.
+        <dl>
+          <dt>Image file</dt>
+          <dd>
+            bmp, png, gif, jpg etc<br>
+            32-bit bmp and transparent png has 8-bit alpha channel.<br>
+            Transparent gif file treat one color as transparent.
+
+            <p>
+              Tera Term tries to load images in the following order.
+              <ul>
+                <li><a href="../about/glossary.html#susie">Susie Plug-in</a></li>
+                <li><a href="../about/glossary.html#wic">WIC</a></li>
+                <li><a href="../about/glossary.html#gdi+">GDI+</a></li>
+                <li><a href="../about/glossary.html#ipicture">OleLoadPicture()</a></li>
+                <li>LoadImage() API</li>
+              </ul>
+            </p>
+            <p>
+              WIC seems to be possible to load JPG,GIF and PNG images on Windows Vista or later.
+            </p>
+          </dd>
+
+          <dt>Pattern</dt>
+          <dd>
+            How to draw background images.
+            <dl>
+              <dt>stretch</dt>
+              <dd>
+                Stretch image to fit the window.
+              </dd>
+              <dt>tile</dt>
+              <dd>
+                Tile image starting from the top-left corner of the window.
+              </dd>
+              <dt>center</dt>
+              <dd>
+                Display image in center of the window.
+              </dd>
+              <dt>fit_width</dt>
+              <dd>
+                Scale image to match the window width while maintaining aspect ratio.
+              </dd>
+              <dt>fit_height</dt>
+              <dd>
+                Scale image to match the window height while maintaining aspect ratio.
+              </dd>
+              <dt>autofit</dt>
+              <dd>
+                Maintain aspect ratio and display at maximum size without overflow.
+              </dd>
+              <dt>autofill</dt>
+              <dd>
+                Maintain aspect ratio and display at maximum size even if it overflows.
+              </dd>
+            </dl>
+          </dd>
+
+          <dt>Color</dt>
+          <dd>
+            If there are areas where the background image is not drawn,
+            the area will be painted with this color.<br>
+            If there are transparent areas in the image and the Windows wallpaper image is not blended,
+            the area will be patinted with this color too.
+          </dd>
+
+          <dt>Alpha (Opaque right):</dt>
+          <dd>
+            Alpha blend value with desktop wallpaper image<br>
+            Setting values from transparent to opaque<br>
+          </dd>
+        </dl>
+      </dd>
+
+      <dt>Desktop wallpaper image</dt>
+      <dd>
+        Windows Wallpaper Images
+      </dd>
+
+    </dl>
+
+    <hr>
+
+    <h2 id="bg_alpha">Background image alpha</h2>
+
+    <dl>
+      <dt>Normal back alpha (Opaque right direction):</dt>
+      <dd>
+        Transparency of background image and normal text background color<br>
+        Setting values from transparent to opaque<br>
+        (1) in the image
+      </dd>
+      <dt>Reverse back alpha:</dt>
+      <dd>
+        Transparency of background image and reverse text background color<br>
+        Setting values from transparent to opaque<br>
+        (2) in the image
+      </dd>
+      <dt>Other back alpha:</dt>
+      <dd>
+        transparency of Background image and other text background colors<br>
+        Setting values from transparent to opaque<br>
+        (3) in the image
+      </dd>
+      <dt>
+    </dl>
+    <img src="setup-additional-visual-theme-alpha.png"><br>
+    When 1 and 3 are transparent, It will be the same as Tera Term 4.
+
+    <hr>
+
+    <h2 id="color">Text color (color theme)</h2>
+
+    <p>
+      The color theme sets colors overriding default colors.<br>
+      <a href="#default_color">Default colors</a> are set in TERATERM.INI.<br>
+      Colors not set in the color theme ini file will be the default colors.
+
+    <p>
+      On this tab, you can configure following settings<br>
+      <ul>
+        <li>Color settings
+        <li>Restore default colors
+      </ul>
+
+    <p>
+      Select a color in the list and right-clicking (or double-clicking) on it to change color.
+
+    <p>
+      commctrl color picker is used now.<br>
+      (TODO change color picker in Tera Term)
+
+    <p>
+      Example of displaying the set color
+      <pre>
+wget https://raw.githubusercontent.com/TeraTermProject/teraterm/main/tests/256colors2.pl -O - | perl
+wget https://raw.githubusercontent.com/TeraTermProject/teraterm/main/tests/colortable16.sh -O - | sh
+wget https://raw.githubusercontent.com/TeraTermProject/teraterm/main/tests/color-sgr-decscnm.pl -O - | perl</pre>
+
+    <dl>
+      <dt>[Default]</dt>
+      <dd>Set default color</dd>
+    </dl>
+
+    <hr>
+    <h2 id="bg_overview">Background Theme Overview</h2>
+
+    The background image is created as follows.<br>
+    <img src="setup-additional-visual-theme.png"><br>
+
+    <hr>
+
+<h2>Color setting Overview</h2>
+
+When Tera Term 5 alpha version
+
+<pre>
++------------+          +-----------------------------------+         +---------+        +----------+
+|TERATERM.INI| read     |Tera Term                          |         |Theme    |        |Theme File|
+|            | (Startup)| +---------+          +----------+ |(launch) |Editor   |  Save  | INI      |
+| Default    +------------&gt;         | Startup  |          +-----------&gt;         +--------&gt;          |
+|  Colors    |          | | Default +----------&gt; Draw     | |         |         |        | Colors   |
+|            &lt;------------+  Colors | Load     |  Colors  &lt;-----------+         &lt;--------+          |
+|            |  Write   | |         | Default  |          | |   OK    |         |  Load  |          |
+|            |          | +---------+          +----------+ |         |         |        |          |
++------------+          +-----------------------------------+         +---------+        +----------+
+</pre>
+
+<ul>
+  <li>Tera Term default colors are read from TERATERM.INI<br>
+    Drawing colors will be the default color.<br>
+    If themefile is loaded at startup and it contains a color theme, Drawing colors will be colors in theme.
+  <li>Load or edit the color in the Theme Editor and press "ok" button to change drawinge colors.
+  <li>Saving to TERATERM.INI saves default colors.
+  <li>Cannot copy drawing color to default colors.
+</ul>
+
+    <h2 id="default_color">About default colors</h2>
+
+    Default colors and fonts can be set with the following keywords in TERATERM.INI
+<pre>
+| Attr \ ini    | font on/off       | color on/off           | color(R,G,B,R,G,B) |
+|---------------|-------------------|------------------------|--------------------|
+| Normal        | -                 | -                      | VTColor            |
+| Bold          | EnableBold        | EnableBoldAttrColor    | VTBoldColor        |
+| Blink         | -                 | EnableBlinkAttrColor   | VTBlinkColor       |
+| Reverse       | -                 | EnableReverseAttrColor | VTReverseColor     |
+| URL Underline | URLUnderline      | EnableURLColor         | URLColor           |
+| Underline     | UnderlineAttrFont | UnderlineAttrColor     | VTUnderlineColor   |
+</pre>
+
+  </body>
+</html>

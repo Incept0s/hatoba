@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.incept0s.hatoba</id>
+  <name>Hatoba</name>
+  <summary>Terminal for serial ports, Telnet and SSH, a Rust port of Tera Term</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>BSD-3-Clause</project_license>
+  <developer id="io.github.incept0s">
+    <name>Incept0s</name>
+  </developer>
+  <description>
+    <p>Hatoba is a terminal emulator with VT100 to VT525 and TEK4010 emulation.
+    It connects to serial ports, Telnet and SSH hosts, local shells and Unix sockets.</p>
+    <p>It is a port of Tera Term to Linux and macOS, written in Rust. It reads the same
+    TERATERM.INI, KEYBOARD.CNF, language files and TTL macros as Tera Term for Windows and includes:</p>
+    <ul>
+      <li>XMODEM, YMODEM, ZMODEM, Kermit, B-Plus and Quick-VAN file transfer, SCP</li>
+      <li>The TTL macro language</li>
+      <li>SSH2 with port forwarding, X11 and agent forwarding, key generation</li>
+      <li>Logging, broadcast commands, colour and background themes</li>
+    </ul>
+    <p>Hatoba is an independent project, not affiliated with or endorsed by the TeraTerm Project.</p>
+  </description>
+  <launchable type="desktop-id">hatoba.desktop</launchable>
+  <url type="homepage">https://github.com/Incept0s/hatoba</url>
+  <url type="bugtracker">https://github.com/Incept0s/hatoba/issues</url>
+  <provides>
+    <binary>hatoba</binary>
+  </provides>
+  <categories>
+    <category>System</category>
+    <category>TerminalEmulator</category>
+  </categories>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="@VERSION@" date="@DATE@"/>
+  </releases>
+</component>

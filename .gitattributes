@@ -1,0 +1,2 @@
+# Tera Term files stay byte for byte as upstream ships them (CRLF, legacy encodings)
+upstream/** -text

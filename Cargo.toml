@@ -1,0 +1,83 @@
+[package]
+name = "hatoba"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.89"
+description = "Terminal for serial ports, Telnet and SSH: a Rust port of Tera Term (VT/TEK, file transfer, TTL macros) for Linux and macOS"
+license = "BSD-3-Clause"
+homepage = "https://github.com/Incept0s/hatoba"
+repository = "https://github.com/Incept0s/hatoba"
+authors = ["Incept0s"]
+keywords = ["terminal", "serial", "ssh", "telnet", "teraterm"]
+categories = ["command-line-utilities"]
+publish = false
+
+# One multi-call executable: the name it is started under selects the tool
+# (hatoba, hatoba-macro, hatoba-menu, hatoba-keycode, or Tera Term's ttpmacro
+# and ttpmenu), as Tera Term for Windows ships them as separate programs.
+[[bin]]
+name = "hatoba"
+path = "src/main.rs"
+
+[dependencies]
+libc = "0.2"
+nix = { version = "0.31", features = ["term", "process", "signal", "fs", "ioctl", "poll", "hostname", "user", "socket", "net"] }
+encoding_rs = "0.8"
+onig = { version = "6", default-features = false }
+serialport = { version = "4", default-features = false }
+fontdb = "0.24"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp", "gif"] }
+
+eframe = { version = "0.36", default-features = false, features = [
+    "glow",
+    "wayland",
+    "x11",
+    "default_fonts",
+] }
+egui-winit = { version = "0.36", default-features = false }
+# wayland-csd-adwaita: a title bar for the original look on desktops
+# (GNOME on Wayland) that leave the window frame to the application
+winit = { version = "0.30", default-features = false, features = ["wayland-csd-adwaita"] }
+rfd = { version = "0.15", default-features = false, features = [
+    "xdg-portal",
+    "async-std",
+] }
+arboard = { version = "3", default-features = false, features = ["wayland-data-control"] }
+
+tokio = { version = "1", features = ["rt-multi-thread", "net", "io-util", "sync", "time", "macros", "fs"] }
+russh = { version = "0.64", default-features = false, features = ["ring", "flate2", "rsa", "des", "dsa"] }
+russh-sftp = "3"
+md-5 = "0.10"
+aes = "0.9"
+ctr = "0.10"
+pbkdf2 = "0.13"
+hmac = "0.13"
+sha2 = "0.11"
+# TLS to a proxy (TTProxy "+ssl" types)
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-native-certs = "0.8"
+webpki-roots = "1"
+rand = { version = "0.10", features = ["thread_rng"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+ksni = { version = "0.3", default-features = false, features = ["async-io", "blocking"] }
+
+# egui-winit with the raw keyboard queue, see vendor/egui-winit/README.hatoba.md
+[dev-dependencies]
+rcgen = "0.13"
+
+[patch.crates-io]
+egui-winit = { path = "vendor/egui-winit" }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2

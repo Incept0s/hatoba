@@ -1,0 +1,80 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN"
+  "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+    <title>Additional settings / "Theme" tab ([Setup] menu)</title>
+    <META http-equiv="Content-Style-Type" content="text/css">
+    <link rel="stylesheet" href="../style.css" type="text/css">
+  </head>
+
+  <body>
+    <h1><a href="setup-additional.html">Additional settings</a> / "Theme" tab ([Setup] menu)</h1>
+
+    <h2 id="theme">Theme</h2>
+
+    <p>
+    <a href="../usage/transparent.html#theme">Looks</a> of Tera Term can be changed.<br>
+    It is not a Windows theme (dark theme, etc.) setting.
+
+    <dl>
+      <dt>Enable</dt>
+      <dd>The theme will be enabled.</dd>
+
+      <dt>Theme Editor</dt>
+      <dd>Open <a href="setup-additional-visual-theme.html">Theme editor</a>.</dd>
+
+      <dt id="FastSizeMove">Disable theme when moving or resizing window</dt>
+      <dd>
+        Faster drawing by omitting drawing of the window background (BG theme)
+        during window resizing, moving, and Z-order changes.<br>
+        This can be used when using the BG theme.
+      </dd>
+
+      <dt>Startup</dt>
+      <dd>
+        Sets the theme to be used at startup.
+        <dl>
+          <dt>no use</dt>
+          <dd>No theme is used</dd>
+          <dt>Fixed theme file</dt>
+          <dd>Loads a specific theme file</dd>
+          <dt>Random Theme file</dt>
+          <dd>Randomly load themes from theme files folder</dd>
+        </dl>
+      </dd>
+
+      <dt>Susie Plug-in path:</dt>
+      <dd>
+        Path where <a href="../about/glossary.html#susie">Susie</a> Plug-in files are stored.<br>
+
+        <p>
+          Use Plug-in with same architecture as Tera Term binary.
+          The architecture is determined by the Plug-in's file extension.
+        </p>
+
+        <table border="1">
+          <caption>Plug-in file extension</caption>
+          <tr>
+            <th>architecture</th>
+            <th>extension</th>
+          </tr>
+          <tr>
+            <td>x86 32bit</td>
+            <td>.spi</td>
+          </tr>
+          <tr>
+            <td>x86 64bit</td>
+            <td>.sph</td>
+          </tr>
+          <tr>
+            <td>ARM 64bit</td>
+            <td>.spha</td>
+          </tr>
+        </table>
+      </dd>
+
+    </dl>
+
+  </body>
+</html>

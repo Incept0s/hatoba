@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d3557"/>
+      <stop offset="1" stop-color="#0b1626"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a9d8f"/>
+      <stop offset="1" stop-color="#1b6f66"/>
+    </linearGradient>
+    <clipPath id="tile"><rect x="12" y="12" width="232" height="232" rx="52"/></clipPath>
+  </defs>
+  <rect x="12" y="12" width="232" height="232" rx="52" fill="url(#sky)"/>
+  <!-- the prompt -->
+  <path d="M58 70 L98 98 L58 126" fill="none" stroke="#f4a261" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="112" y="114" width="56" height="14" rx="7" fill="#e9eef5"/>
+  <!-- the wharf: deck and pilings -->
+  <rect x="40" y="152" width="176" height="14" rx="5" fill="#e9eef5"/>
+  <rect x="64" y="166" width="12" height="36" rx="3" fill="#c9d3e0"/>
+  <rect x="122" y="166" width="12" height="36" rx="3" fill="#c9d3e0"/>
+  <rect x="180" y="166" width="12" height="36" rx="3" fill="#c9d3e0"/>
+  <!-- water -->
+  <g clip-path="url(#tile)">
+    <path d="M0 196 Q32 184 64 196 T128 196 T192 196 T256 196 V256 H0 Z" fill="url(#sea)"/>
+    <path d="M40 220 Q62 212 84 220 T128 220 T172 220 T216 220" fill="none" stroke="#8fd8cf" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+  </g>
+</svg>

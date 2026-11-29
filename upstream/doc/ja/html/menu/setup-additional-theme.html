@@ -1,0 +1,79 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN"
+  "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=Shift_JIS">
+    <title>Additional settings / "Theme" タブ ([Setup] メニュー)</title>
+    <META http-equiv="Content-Style-Type" content="text/css">
+    <link rel="stylesheet" href="../style.css" type="text/css">
+  </head>
+
+  <body>
+    <h1><a href="setup-additional.html">Additional settings</a> / "Theme" タブ ([Setup] メニュー)</h1>
+
+    <h2 id="theme">テーマ</h2>
+
+    <p>
+    Tera Term の<a href="../usage/transparent.html#theme">見た目</a>を変更することができます。<br>
+    Windowsのテーマ(ダークテーマなど)設定ではありません。
+
+    <dl>
+      <dt>Enable</dt>
+      <dd>テーマを有効にします。</dd>
+
+      <dt>Theme Editor</dt>
+      <dd><a href="setup-additional-visual-theme.html">テーマエディタ</a>を起動します。</dd>
+
+      <dt id="FastSizeMove">Disable theme when moving or resizing window</dt>
+      <dd>
+        ウィンドウのサイズの変更、移動、Zオーダーの変更途中に
+        ウィンドウの背景(BGテーマ)の描画を省略して、処理を高速にします。<br>
+        BGテーマを使用しているときに有効です。
+      </dd>
+
+      <dt>Startup</dt>
+      <dd>
+        起動時に使用するテーマを設定します。
+        <dl>
+          <dt>使用しない</dt>
+          <dd>テーマを使用しません</dd>
+          <dt>固定テーマ(テーマファイル指定)</dt>
+          <dd>特定のテーマファイルを読み込みます</dd>
+          <dt>ランダムテーマ</dt>
+          <dd>テーマファイルフォルダのテーマをランダムに読み込みます</dd>
+        </dl>
+      </dd>
+
+      <dt>Susie Plug-in path:</dt>
+      <dd>
+        <a href="../about/glossary.html#susie">Susie</a> Plug-in ファイルを保存しているパスを指定します。
+
+        <p>
+          Tera Termのバイナリと同じアーキテクチャのPlug-inを使用します。
+          アーキテクチャはPlug-inの拡張子で判定しています。
+        </p>
+
+        <table border="1">
+          <caption>Plug-in拡張子</caption>
+          <tr>
+            <th>architecture</th>
+            <th>拡張子</th>
+          </tr>
+          <tr>
+            <td>x86 32bit</td>
+            <td>.spi</td>
+          </tr>
+          <tr>
+            <td>x86 64bit</td>
+            <td>.sph</td>
+          </tr>
+          <tr>
+            <td>ARM 64bit</td>
+            <td>.spha</td>
+          </tr>
+        </table>
+      </dd>
+    </dl>
+
+  </body>
+</html>

@@ -1,0 +1,27 @@
+[Desktop Entry]
+Type=Application
+Name=Hatoba
+GenericName=Terminal Emulator
+Comment=Terminal for serial ports, Telnet and SSH with file transfer and macros
+Comment[ja]=シリアルポート、Telnet、SSH 対応のターミナルエミュレータ
+Exec=hatoba %u
+Icon=hatoba
+Terminal=false
+Categories=System;TerminalEmulator;Network;
+Keywords=terminal;serial;telnet;ssh;console;tty;xmodem;zmodem;kermit;macro;teraterm;tera term;
+MimeType=x-scheme-handler/telnet;x-scheme-handler/ssh;
+StartupNotify=true
+StartupWMClass=hatoba
+Actions=shell;menu;keycode;
+
+[Desktop Action shell]
+Name=Local Shell
+Exec=hatoba /SHELL
+
+[Desktop Action menu]
+Name=Hatoba Menu
+Exec=hatoba --menu
+
+[Desktop Action keycode]
+Name=Key Code Viewer
+Exec=hatoba --keycode

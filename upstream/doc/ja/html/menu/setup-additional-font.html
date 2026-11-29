@@ -1,0 +1,141 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN"
+  "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=Shift_JIS">
+    <title>Additional settings / "font" タブ ([Setup] メニュー)</title>
+    <META http-equiv="Content-Style-Type" content="text/css">
+    <link rel="stylesheet" href="../style.css" type="text/css">
+  </head>
+
+  <body>
+    <h1><a href="setup-additional.html">Additional settings</a> / "Font" タブ ([Setup] メニュー)</h1>
+
+    <dl>
+      <dt id="VTFont">VTウィンドウフォント</dt>
+      <dd>
+        VTWinのフォントを指定します。
+        <dl>
+          <dt>選択 ボタン</dt>
+          <dd>
+            OSのフォントダイアログが開き、使用するフォントを選択できます。<br>
+            フォントダイアログのフォント一覧に表示するフォントは
+            下のチェックボックスで変更することができます。
+          </dd>
+
+          <dt>プロポーショナルフォントをフォントダイアログの一覧に表示する</dt>
+          <dd>
+            フォントダイアログのフォントの一覧にプロポーショナルフォントを表示します。<br>
+            現在のフォントがプロポーショナルフォントの場合、
+            このチェックボックスは自動的にオンになり、変更できなくなります。<br>
+            このチェックボックスは、表示するフォントダイアログの動作を変更するもので
+            設定ファイルに保存されません。
+          </dd>
+
+          <dt id="ListHiddenFonts">OSで非表示のフォントもフォントダイアログの一覧に表示する</dt>
+          <dd>
+            フォントダイアログのフォントの一覧に非表示設定されたフォントを表示します。<br>
+            現在のフォントが非表示フォントの場合、
+            このチェックボックスは自動的にオンになり、変更できなくなります。<br>
+            このチェックボックスは、表示するフォントダイアログの動作を変更するもので
+            設定ファイルに保存されません。
+            <p>
+              フォントダイアログで特定フォントを非表示にする機能は
+              Windows 7以降で利用可能です。
+            </p>
+          </dd>
+
+          <dt id="Windows_Fonts">フォントフォルダを開いてフォントの表示状態を確認できます</dt>
+          <dd>
+            フォントフォルダのリンクをクリックすると
+            フォントをプレビュー、表示/非表示設定ができるフォントフォルダを開きます。
+          </dd>
+        </dl>
+      </dd>
+
+      <dt id="ResizedFont">描画幅に合わせてリサイズしたフォントを描画</dt>
+      <dd>
+        「Tera Term が描画する文字幅」と「フォントデザインの文字幅」が一致しない場合があります。
+        描画幅に合わせると文字全体が表示幅に描画されますが、
+        描画速度が遅くなったり、デザインがフォント開発者の意図と異なってしまうという欠点があります。<br>
+        <dl>
+          <dt>ON</dt>
+          <dd>
+            表示する幅と描画するフォントの幅が異なっているとき、
+            フォントをセル幅に合わせて拡大・縮小して文字を描画します。
+            <div style="margin-top:1ex; overflow:hidden;">
+              <img src="DrawingResizedFont-greek_on.png" style="float:left; margin-right:1ex;">
+              <img src="DrawingResizedFont-checkmark_on.png" style="float:left;">
+            </div>
+          </dd>
+          <dt>OFF</dt>
+          <dd>
+            フォントファイルのデザインのまま表示します。
+            <ul>
+              <li>Tera Term が全角,2Cellとして表示、フォントデザインが半角,1Cellの場合、
+                半角の後ろにスペースが入ってるように表示されます。
+              <li>Tera Term が半角,1Cellとして表示、フォントデザインが全角,2Cellの場合、
+                全角の左半分が表示されます。
+            </ul>
+            <div style="margin-top:1ex; overflow:hidden;">
+              <img src="DrawingResizedFont-greek_off.png" style="float:left; margin-right:1ex;">
+              <img src="DrawingResizedFont-checkmark_off.png" style="float:left;">
+            </div>
+          </dd>
+        </dl>
+      </dd>
+
+      <dt id="DrawAPI">文字描画で使用するAPI</dt>
+      <dd>
+        <dl>
+          <dt>Auto</dt>
+          <dd>
+            動作しているWindowsによってUnicode/ANSIを自動で決定します。<br>
+            Windows 9xでは選択できず、ANSIのみとなります。
+          </dd>
+
+          <dt>Unicode API</dt>
+          <dd>
+            Unicodeを直接使用できる描画APIを使用します。<br>
+            通常はこちらを使用します。
+          </dd>
+
+          <dt>ANSI API</dt>
+          <dd>
+            ANSI(Unicodeではない)描画APIを使用します。<br>
+            フォントによってはANSIで描画する必要があり、UnicodeをANSIへ変換するためのコードページを指定します。<br>
+            通常は使用しません。
+          </dd>
+        </dl>
+      </dd>
+
+      <dt id="CharSpace">文字間スペース</dt>
+      <dd>
+        <p>
+          文字間スペースが0の時、フォントの外枠と<a href="../about/glossary.html#Cell">セル</a>(文字)の外枠は同一です。<br>
+          文字間スペースを設定すると、フォントの外枠にスペースを追加(削除)できます。<br>
+          <a href="char_space.png"><img width=30% src="char_space.png"></a>
+        </p>
+
+        <p>
+          設定については、<a href="../setup/teraterm-win.html#space">文字(行)間のすきまを調整する</a>を参照ください。
+        </p>
+      </dd>
+
+    </dl>
+
+    <h1>注</h1>
+    <ul>
+      <li>
+	Tera Term 付属のフォント "Tera Special" は
+	<a href="../about/emulations_dec_special.html">DEC Special Graphics</a>表示時に使用されます。
+	このダイアログボックスでは選択できません。
+      </li>
+      <li>
+	Additional settings ダイアログの Visual タブにある
+	<a href="setup-additional-visual.html#FontQuality">Font quality</a> でフォントの品質を選択することができます。
+      </li>
+    </ul>
+
+  </body>
+</html>
